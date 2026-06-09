@@ -1,0 +1,70 @@
+{
+  "agent": "Hermes \u2014 Julia (Odenia CEO mode)",
+  "updated": "2026-06-09 04:40 UTC",
+  "status": "active",
+  "current_focus": "EdTech vertical: assets built, backups live. Next: build /edtech page + outbound.",
+  "integrations": [
+    {
+      "name": "Google Drive (julia@odenia.co)",
+      "status": "connected"
+    },
+    {
+      "name": "Gmail (julia@odenia.co)",
+      "status": "connected (no send without approval)"
+    },
+    {
+      "name": "GitHub (juliaohe \u2192 OdenPistol repos)",
+      "status": "connected"
+    },
+    {
+      "name": "Playwright / screenshots",
+      "status": "ready"
+    }
+  ],
+  "recent_activity": [
+    {
+      "ts": "2026-06-09",
+      "action": "Built Odenia EdTech strategy workspace (10 docs)"
+    },
+    {
+      "ts": "2026-06-09",
+      "action": "Ran market + competitor research (3 subagents)"
+    },
+    {
+      "ts": "2026-06-09",
+      "action": "Compiled 50-prospect universe (CSV)"
+    },
+    {
+      "ts": "2026-06-09",
+      "action": "Captured TutorChase screenshots via Playwright"
+    },
+    {
+      "ts": "2026-06-09",
+      "action": "Wrote publishable TutorChase case study"
+    },
+    {
+      "ts": "2026-06-09",
+      "action": "Wrote /edtech landing page copy"
+    },
+    {
+      "ts": "2026-06-09",
+      "action": "Connected Google Drive, uploaded 18 filtered files"
+    },
+    {
+      "ts": "2026-06-09",
+      "action": "Created backups in OdenPistol/backuphermesjulia (no secrets)"
+    }
+  ],
+  "next_actions": [
+    "Build /edtech landing page in OdenPistol/odenia repo",
+    "Verify TutorChase metrics (300k visits, 80% adoption) + get Jac quote",
+    "Select top 10 prospects + record personalized audits",
+    "Launch first outbound batch once page is live"
+  ],
+  "blocked_on_user": [
+    "Confirm whether I should build /edtech directly in OdenPistol/odenia",
+    "Approve/verify TutorChase numbers + Jac testimonial",
+    "Approve any Gmail outreach before send"
+  ],
+  "scheduled_jobs": []
+}
