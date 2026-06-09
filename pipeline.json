@@ -1,0 +1,53 @@
+{
+  "updated": "2026-06-09",
+  "fiscal_year": 2026,
+  "goal_eur": 1000000,
+  "current_revenue_eur": 40000,
+  "targets": {
+    "floor_eur": 150000,
+    "base_eur": 250000,
+    "aggressive_eur": 400000,
+    "moonshot_eur": 1000000
+  },
+  "deal_economics": {
+    "Pilot":  { "setup": 4000,  "mrr": 1000 },
+    "Growth": { "setup": 10000, "mrr": 3000 },
+    "Scale":  { "setup": 15000, "mrr": 5000 }
+  },
+  "outbound_funnel": {
+    "batch": "Batch 1 — EdTech",
+    "channel": "LinkedIn (founder-led)",
+    "sent": 10,
+    "connected": 0,
+    "replied": 0,
+    "audits_sent": 0,
+    "calls_booked": 0,
+    "proposals": 0,
+    "closed": 0
+  },
+  "pipeline": [
+    { "name": "GoStudent",      "url": "https://www.gostudent.org/en-gb/",   "segment": "Platform", "stage": "Contacted", "tier": "Growth", "next": "Await connection accept" },
+    { "name": "MyTutor",        "url": "https://www.mytutor.co.uk",          "segment": "Platform", "stage": "Contacted", "tier": "Growth", "next": "Await connection accept" },
+    { "name": "Tutorful",       "url": "https://tutorful.co.uk",             "segment": "Platform", "stage": "Contacted", "tier": "Growth", "next": "Await connection accept" },
+    { "name": "Spires",         "url": "https://spires.co",                  "segment": "Platform", "stage": "Contacted", "tier": "Pilot",  "next": "Await connection accept" },
+    { "name": "The Profs",      "url": "https://www.theprofs.co.uk",         "segment": "Agency",   "stage": "Contacted", "tier": "Pilot",  "next": "Await connection accept" },
+    { "name": "Keystone Tutors","url": "https://www.keystonetutors.com",     "segment": "Agency",   "stage": "Contacted", "tier": "Growth", "next": "Await connection accept" },
+    { "name": "Learner",        "url": "https://www.learner.com",            "segment": "Platform", "stage": "Contacted", "tier": "Pilot",  "next": "Await connection accept" },
+    { "name": "Varsity Tutors", "url": "https://www.varsitytutors.com",      "segment": "Platform", "stage": "Contacted", "tier": "Scale",  "next": "InMail if no accept (closed DMs)" },
+    { "name": "Kaplan",         "url": "https://www.kaptest.com",            "segment": "Platform", "stage": "Contacted", "tier": "Scale",  "next": "InMail if no accept (long cycle)" },
+    { "name": "Tutor House",    "url": "https://tutorhouse.co.uk",           "segment": "Agency",   "stage": "Contacted", "tier": "Pilot",  "next": "Await connection accept" }
+  ],
+  "weekly_plan": [
+    { "id": "w1", "task": "Send 10 LinkedIn connection requests (Batch 1)", "owner": "Cedric", "status": "done" },
+    { "id": "w2", "task": "Record 10 personalised conversion-audit Looms (one per prospect)", "owner": "Cedric+Julia", "status": "todo" },
+    { "id": "w3", "task": "Reply within 2h to any accepted connection with the follow-up message", "owner": "Cedric", "status": "todo" },
+    { "id": "w4", "task": "Build Batch 2 list (10 more EdTech platforms)", "owner": "Julia", "status": "todo" },
+    { "id": "w5", "task": "Get Jac quote + validate TutorChase numbers (300k / 80%)", "owner": "Cedric", "status": "todo" },
+    { "id": "w6", "task": "Merge /edtech to prod (DONE) and add dashboard screenshot v2", "owner": "Cedric", "status": "todo" }
+  ],
+  "loom_audits": {
+    "what": "A 2-3 minute screen recording per prospect: show their funnel, name the exact leak, demo what the agent would do instead, end with one CTA.",
+    "why": "A recorded audit converts far better than a text pitch. It proves you looked, and it shows the product in action without a meeting.",
+    "status": "Scripts ready in outbound/batch1-emails.md (each prospect has a named leak). Recording pending."
+  }
+}

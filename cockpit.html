@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Odenia — Revenue Cockpit</title>
+<style>
+  :root{--bg:#0b1020;--panel:#121a33;--panel2:#0f1730;--line:#22305c;--ink:#e8ecf8;--muted:#93a0c4;--blue:#3b6bff;--green:#27c08a;--amber:#f5a623;--red:#ff5d6c;--chip:#1b264a;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#070b18,#0b1020);color:var(--ink);}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 60px;}
+  header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:8px;}
+  h1{font-size:24px;margin:0}
+  .sub{color:var(--muted);font-size:14px;margin-top:6px}
+  .updated{color:var(--muted);font-size:12px}
+  .nav{display:flex;gap:10px;margin:16px 0 22px}
+  .nav a{font-size:13px;color:#b9c6ec;text-decoration:none;background:var(--chip);border:1px solid var(--line);border-radius:20px;padding:7px 14px}
+  .nav a.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  @media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .kpi .lab{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+  .kpi .val{font-size:22px;font-weight:700;margin-top:6px}
+  .kpi .note{color:var(--muted);font-size:11px;margin-top:4px}
+  .bar{height:14px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+  .bar > span{display:block;height:100%;background:linear-gradient(90deg,#27c08a,#3b6bff)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:0 0 12px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:8px;border-bottom:1px solid var(--panel2)}
+  tr:last-child td{border-bottom:none}
+  a.link{color:#7ea2ff;text-decoration:none}
+  .badge{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--line);background:var(--chip);color:#b9c6ec}
+  .b-contacted{color:#9fb2e8} .b-replied{color:#f5a623;border-color:#5a4a1e;background:#241d0c}
+  .b-call{color:#27c08a;border-color:#1d5a3e;background:#0c2419} .b-won{color:#fff;background:#1d5a3e;border-color:#27c08a}
+  .funnel{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center}
+  @media(max-width:760px){.funnel{grid-template-columns:repeat(3,1fr)}}
+  .fstep{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 6px}
+  .fstep .n{font-size:20px;font-weight:700} .fstep .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:3px}
+  ul{margin:0;padding:0;list-style:none}
+  li{padding:9px 0;border-bottom:1px solid var(--panel2);font-size:14px;display:flex;gap:10px;align-items:flex-start}
+  li:last-child{border-bottom:none}
+  .done{color:var(--green)} .todo{color:#b9c6ec}
+  .check{flex:none;margin-top:2px}
+  .owner{font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}
+  .scenarios{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:760px){.scenarios{grid-template-columns:repeat(2,1fr)}}
+  .sc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .sc .t{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .sc .v{font-size:18px;font-weight:700;margin:6px 0}
+  .sc .d{font-size:11px;color:var(--muted)}
+  footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
+  .lead{font-size:13px;color:#c5cfee;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Odenia — Revenue Cockpit</h1>
+      <div class="sub">Road to €1M · founder + Julia (Hermes)</div>
+    </div>
+    <div style="text-align:right">
+      <div class="updated" id="updated"></div>
+    </div>
+  </header>
+
+  <div class="nav">
+    <a href="index.html">Agent Activity</a>
+    <a href="cockpit.html" class="active">Revenue Cockpit</a>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>Trajectory to goal</h2>
+    <div class="bar"><span id="progbar"></span></div>
+    <div class="lead" id="progtext"></div>
+  </div>
+
+  <div class="card">
+    <h2>What it takes (revenue collected by Dec 31)</h2>
+    <div class="scenarios" id="scenarios"></div>
+    <div class="lead" style="margin-top:12px" id="scnote"></div>
+  </div>
+
+  <div class="card">
+    <h2>Outbound funnel — <span id="batchname"></span></h2>
+    <div class="funnel" id="funnel"></div>
+  </div>
+
+  <div class="card">
+    <h2>Pipeline</h2>
+    <table id="pipe"><thead><tr><th>Prospect</th><th>Segment</th><th>Tier</th><th>Stage</th><th>Next action</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>This week</h2>
+    <ul id="week"></ul>
+  </div>
+
+  <div class="card">
+    <h2>Loom audits — the conversion weapon</h2>
+    <div class="lead" id="loom"></div>
+  </div>
+
+  <footer>Reads pipeline.json · refreshes every 60s · edit pipeline.json to update</footer>
+</div>
+
+<script>
+const eur = n => '€'+Number(n).toLocaleString('en-US');
+function load(){
+  fetch('pipeline.json?'+Date.now()).then(r=>r.json()).then(d=>{
+    document.getElementById('updated').textContent='Updated '+d.updated;
+
+    const pct = Math.min(100, Math.round(d.current_revenue_eur/d.goal_eur*100));
+    const kpis=[
+      {lab:'Current revenue', val:eur(d.current_revenue_eur), note:'booked YTD'},
+      {lab:'Goal '+d.fiscal_year, val:eur(d.goal_eur), note:'moonshot'},
+      {lab:'Gap to close', val:eur(d.goal_eur-d.current_revenue_eur), note:'~6.7 months left'},
+      {lab:'In pipeline', val:d.pipeline.length, note:'prospects contacted'}
+    ];
+    document.getElementById('kpis').innerHTML=kpis.map(k=>`<div class="kpi"><div class="lab">${k.lab}</div><div class="val">${k.val}</div><div class="note">${k.note}</div></div>`).join('');
+
+    document.getElementById('progbar').style.width=Math.max(pct,1)+'%';
+    document.getElementById('progtext').innerHTML=`<b>${pct}%</b> of the €1M moonshot. Honest read: €1M this year needs ~6-7 Growth-class deals closing <i>every month</i> from now. That is not where we start. We start by proving the funnel converts, then scale what works. Floor target ${eur(d.targets.floor_eur)} is very reachable; ${eur(d.targets.aggressive_eur)} is the aggressive-but-smart goal to push for.`;
+
+    const sc=[
+      {t:'Floor', v:eur(d.targets.floor_eur), d:'~5 Growth deals'},
+      {t:'Base', v:eur(d.targets.base_eur), d:'~9-10 deals'},
+      {t:'Aggressive', v:eur(d.targets.aggressive_eur), d:'~16 deals (2.4/mo)'},
+      {t:'Moonshot', v:eur(d.targets.moonshot_eur), d:'~44 deals (6.5/mo)'}
+    ];
+    document.getElementById('scenarios').innerHTML=sc.map(s=>`<div class="sc"><div class="t">${s.t}</div><div class="v">${s.v}</div><div class="d">${s.d}</div></div>`).join('');
+    document.getElementById('scnote').textContent='A Growth-class deal collects ~€22k within the year (€10k setup + €3k/mo for the remaining months). One Scale deal closed in June is worth €45k by December. Closing early compounds: every month of delay loses recurring revenue we never get back this year.';
+
+    const f=d.outbound_funnel;
+    document.getElementById('batchname').textContent=f.batch+' · '+f.channel;
+    const steps=[['Sent',f.sent],['Connected',f.connected],['Replied',f.replied],['Audits',f.audits_sent],['Calls',f.calls_booked],['Closed',f.closed]];
+    document.getElementById('funnel').innerHTML=steps.map(s=>`<div class="fstep"><div class="n">${s[1]}</div><div class="l">${s[0]}</div></div>`).join('');
+
+    const cls=st=>({'Contacted':'b-contacted','Replied':'b-replied','Call booked':'b-call','Won':'b-won'}[st]||'b-contacted');
+    document.querySelector('#pipe tbody').innerHTML=d.pipeline.map(p=>`<tr><td><a class="link" href="${p.url}" target="_blank">${p.name}</a></td><td>${p.segment}</td><td>${p.tier}</td><td><span class="badge ${cls(p.stage)}">${p.stage}</span></td><td>${p.next}</td></tr>`).join('');
+
+    document.getElementById('week').innerHTML=d.weekly_plan.map(w=>{
+      const done=w.status==='done';
+      return `<li><span class="check ${done?'done':'todo'}">${done?'✓':'○'}</span><span class="${done?'done':'todo'}">${w.task}</span><span class="owner">${w.owner}</span></li>`;
+    }).join('');
+
+    document.getElementById('loom').innerHTML=`<b>What:</b> ${d.loom_audits.what}<br><br><b>Why:</b> ${d.loom_audits.why}<br><br><b>Status:</b> ${d.loom_audits.status}`;
+  }).catch(e=>{document.getElementById('progtext').textContent='Failed to load pipeline.json: '+e;});
+}
+load(); setInterval(load,60000);
+</script>
+</body>
+</html>
