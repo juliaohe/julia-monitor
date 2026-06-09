@@ -1,8 +1,8 @@
 {
   "agent": "Hermes \u2014 Julia (Odenia CEO mode)",
-  "updated": "2026-06-09 04:40 UTC",
+  "updated": "2026-06-09 06:06 UTC",
   "status": "active",
-  "current_focus": "EdTech vertical: assets built, backups live. Next: build /edtech page + outbound.",
+  "current_focus": "/edtech landing LIVE in prod. Next: outbound engine \u2014 top 10 prospects + personalized audits.",
   "integrations": [
     {
       "name": "Google Drive (julia@odenia.co)",
@@ -53,18 +53,22 @@
     {
       "ts": "2026-06-09",
       "action": "Created backups in OdenPistol/backuphermesjulia (no secrets)"
+    },
+    {
+      "ts": "2026-06-09",
+      "action": "/en/edtech + /fr/edtech merged & live on odenia.co"
     }
   ],
   "next_actions": [
-    "Build /edtech landing page in OdenPistol/odenia repo",
-    "Verify TutorChase metrics (300k visits, 80% adoption) + get Jac quote",
-    "Select top 10 prospects + record personalized audits",
-    "Launch first outbound batch once page is live"
+    "Select top 10 EdTech/tutoring prospects from the 50-list",
+    "Record/write 10 personalized conversion-leak audits",
+    "Launch first outbound batch (LinkedIn/email) pointing to /edtech",
+    "Finalize TutorChase case study once metrics + Jac quote confirmed"
   ],
   "blocked_on_user": [
-    "Confirm whether I should build /edtech directly in OdenPistol/odenia",
-    "Approve/verify TutorChase numbers + Jac testimonial",
-    "Approve any Gmail outreach before send"
+    "Verify TutorChase numbers (300k visits, 80% adoption) + get Jac quote",
+    "Approve outbound channel: which inbox/LinkedIn to send from",
+    "Confirm Cal.com link for booking is the right one"
   ],
   "scheduled_jobs": []
 }
